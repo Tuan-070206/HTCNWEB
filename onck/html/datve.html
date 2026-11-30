@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="../css/bootstrap.min.css">
+    <script src="../js/jquery-3.7.1.min.js"></script>
+    <script src="../js/bootstrap.min.js"></script>
+    <style>
+        *{
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+        .img-cmnd{
+            object-fit: cover;
+            width: 90px;
+            height: 55px;
+        }
+    </style>
+
+
+</head>
+<body>
+        <div class="container-fluid">
+            <div class="row header">
+                <div class="col-12">
+                    <img src="../image/maynay.png" class="w-100" alt="">
+                </div>
+            </div>
+
+            <div class="row menu">
+                <nav
+                class="navbar navbar-expand-sm navbar-light bg-light"
+            >
+                <div class="container-fluid">
+                   
+                    <button
+                        class="navbar-toggler d-lg-none"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#collapsibleNavId"
+                        aria-controls="collapsibleNavId"
+                        aria-expanded="false"
+                        aria-label="Toggle navigation"
+                    >
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="collapse navbar-collapse" id="collapsibleNavId">
+                        <ul class="navbar-nav me-auto mt-2 mt-lg-0">
+                            <li class="nav-item">
+                                <a class="nav-link text-primary" href="#" 
+                                    >trang chu
+                                    </a
+                                >
+                            </li>
+                            <li class="nav-item">
+                            <button
+                                    type="button"
+                                    class="btn text-primary nav-link"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#modalId"
+                                >
+                                    dat ve
+                                </button>
+                            </li>
+                           
+                        </ul>
+                        
+                    </div>
+                </div>
+            </nav>
+            
+        </div>
+
+
+        <div class="row section">
+            <div class="col-12">
+                <div
+                    class="table-responsive"
+                >
+                    <table
+                        class="table table-bordered"
+                    >
+                        <thead>
+                            <tr>
+                               <th>stt</th>
+                               <th>ho ten khach hang</th>
+                               <th>hinh cmnd</th>
+                               <th>ngay di</th>
+                               <th>so dien thoai</th>
+                               <th>phu thu hanh li</th>
+                               <th>hinh thuc thanh toan</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dsdk">
+                            <tr>
+                               <td>1</td>
+                               <td>Hoang Van Minh</td>
+                               <td><img src="../image/hinh2.webp" class="img-cmnd" alt=""></td>
+                               <td>20/04/2024</td>
+                               <td>0901234567</td>
+                               <td>300000</td>
+                               <td>chuyen khoan</td>
+            
+                        </tbody>
+                    </table>
+                </div>
+                
+            </div>
+        </div>  
+
+
+        <footer>
+            <div class="border border-black fw-bold">
+            <p class="text-center m-auto ">mssv-ho ten-lop</p>
+             </div>
+        </footer>
+
+        <!-- Modal trigger button -->
+ 
+        
+        <!-- Modal Body -->
+        <!-- if you want to close by clicking outside the modal, delete the last endpoint:data-bs-backdrop and data-bs-keyboard -->
+        <div
+            class="modal fade"
+            id="modalId"
+            tabindex="-1"
+            data-bs-backdrop="static"
+            data-bs-keyboard="false"
+            
+            role="dialog"
+            aria-labelledby="modalTitleId"
+            aria-hidden="true"
+        >
+            <div
+                class="modal-dialog modal-dialog-scrollable modal-dialog-centered modal-lg"
+                role="document"
+            >
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="modalTitleId">
+                           dat ve truc tuyen
+                        </h5>
+                        <button
+                            type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal"
+                            aria-label="Close"
+                        ></button>
+                    </div>
+                    <div class="modal-body">
+                        <form id="formdk">
+                            <div class="row gy-3 ">
+
+                                <div class="col-12">
+                                    <label for="name">ho va ten khach hang</label>
+                               <input type="text" id="name" class="form-control" onblur="checkname()" value="Pham Thanh Tuan">
+                                <span class="text-danger" id="errname"></span></div>
+
+
+                                <div class="col-12">
+                                    <label for="cmnd">hinh cmnd</label>
+                               <input type="file" id="cmnd" class="form-control" onblur="checkcmnd()" >
+                                <span class="text-danger" id="errcmnd"></span></div>
+
+                                 <div class="col-12">
+                                    <label for="day">ngay di</label>
+                               <input type="date" id="day" class="form-control" onblur="checkday()" >
+                                <span class="text-danger" id="errday"></span></div>
+
+                                <div class="col-12">
+                                    <label for="phone">so dien thoai</label>
+                               <input type="text" id="phone" class="form-control" onblur="checkphone()" >
+                                <span class="text-danger" id="errphone"></span></div>
+
+                                <div class="col-12">
+                                    <label for="hanhli">hanh li ki gui</label>
+                                    <select name="hl" id="hanhli" class="form-control" onchange="checkhanhli()">
+                                        <option value="15kg">15 kg</option>
+                                        <option value="25kg">25 kg</option>
+                                        <option value="35kg">35 kg</option>
+                                    </select>
+                                </div>
+
+                                 <div class="col-12">
+                                    <label for="phuthu">phu thu hanh li</label>
+                               <input type="text" id="phuthu" class="form-control" onblur="checkphuthu()" readonly >
+                                <span class="text-danger" id="errphuthu"></span></div>
+
+                                     <div class="col-12">
+                                            <label for="thanhtoan">hinh thuc thanh toan</label>
+
+                                            <input type="radio" id="chuyenkhoan" name="thanhtoan" class="form-check-input" value="chuyen khoan">
+                                            <label for="chuyenkhoan">chuyen khoan</label>
+                                            <input type="radio" id="tienmat" name="thanhtoan" class="form-check-input" value="tien mat">
+                                            <label for="tienmat">tien mat </label> <br>
+                                        
+                                        <span class="text-danger" id="errthanhtoan">*</span>
+                                    </div>
+                            </div>
+                        </form>
+                        
+                    
+                    
+                      <button type="button" class="btn btn-primary my-3 " onclick="thuchiendk()">dat ve</button>
+                    </div>
+                    <div class="modal-footer">
+                        <button
+                            type="button"
+                            class="btn btn-danger"
+                            data-bs-dismiss="modal"
+                        >
+                            Close
+                        </button>
+                       
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+   
+        </div>
+
+        <script>
+            function checkname(){
+                var reget = /^[A-ZÀ-Ỹ][A-ZÀ-Ỹa-zà-ỹ]+(\s+[A-ZÀ-Ỹ][A-ZÀ-Ỹa-zà-ỹ]+)+$/;
+                var name = $("#name").val().trim();
+
+
+                if(name ===''){
+                    $("#errname").text('ten ko rong');
+                    $("#name").focus();
+                    return false;
+                }else if(!reget.test(name)){
+                    $("#errname").text('it nhat 2 tu va viet hoa');
+                    $("#name").focus();
+                    return false;
+                }else{
+                     $("#errname").text('');
+                }
+                return true;
+            }
+
+             function checkcmnd(){
+                var reget = /\.(jpg|png|gif)$/i;
+                var cmnd = $("#cmnd").val().trim();
+
+
+                if(cmnd ===''){
+                    $("#errcmnd").text('anh ko rong');
+                    $("#cmnd").focus();
+                    return false;
+                }else if(!reget.test(cmnd)){
+                    $("#errcmnd").text('anh phai dung dinh dang');
+                    $("#cmnd").focus();
+                    return false;
+                }else{
+                     $("#errcmnd").text('');
+                }
+                return true;
+            }
+           
+
+
+
+            function checkday(){
+                var day = $("#day").val();
+                var curr = new Date();
+                var inp = new Date(day);
+                
+                if(day ===''){
+                    $("#errday").text('ngay ko rong');
+                    $("#day").focus();
+                    return false;
+                }else if(inp<=curr){
+                    $("#errday").text('sau ngay hien tai it nhat 1 ngay');
+                    $("#day").focus();
+                    return false;
+                }else{
+                     $("#errday").text('');
+                }
+                return true;
+            }
+
+                    function checkphone(){
+                var reget = /^(09|07|08)+\d{8}$/;
+                var phone = $("#phone").val().trim();
+
+
+                if(phone ===''){
+                    $("#errphone").text('sdt ko rong');
+                    $("#phone").focus();
+                    return false;
+                }else if(!reget.test(phone)){
+                    $("#errphone").text('mau 0xxxxxxxxx , bat dau bang 09,08,07');
+                    $("#phone").focus();
+                    return false;
+                }else{
+                     $("#errphone").text('');
+                }
+                return true;
+            }
+
+            function checkhanhli(){
+                var hanhli = $("#hanhli").val();
+                var phuthu = "";
+
+                switch(hanhli){
+                    case "15kg":
+                    phuthu = "21000"
+                    break;
+                     case "25kg":
+                    phuthu = "25000"
+                    break;
+                     case "35kg":
+                    phuthu = "30000"
+                    break;
+
+                }
+                $("#phuthu").val(phuthu);
+                return true;
+            }
+
+
+            function checktt(){
+                if(!$('input[name="thanhtoan"]:checked').val()){
+                    $("#errthanhtoan").text('bat buoc chon');
+                    return false;
+                }else{
+                $("#errthanhtoan").text('');
+                return true;
+                }
+            }
+
+
+            function thuchiendk(){
+                if(checkname()&&checkcmnd()&&checkday()&&checkphone()&&checkhanhli()&&checktt()){
+                    var name = $("#name").val();
+                    var cmnd = $("#cmnd").val();
+                    var day = $("#day").val();
+                    var phone = $("#phone").val();
+                    var hanhli = $("#hanhli").val();
+                    var thanhtoan = $('input[name="thanhtoan"]:checked').val();
+                    var newrow =`
+                    
+                         <tr>
+                            <td>${$('#dsdk tr').length+1}</td>
+                            <td>${name}</td>
+                            <td>${cmnd}</td>
+                            <td>${day}</td>
+                            <td>${phone}</td>
+                            <td>${hanhli}</td>
+                            <td>${thanhtoan}</td>
+                        </tr>
+                    
+                    `;
+                    
+
+                    $("#dsdk").append(newrow);
+                    $("#modalId").modal('hide');
+                    $("#formdk")[0].reset();
+                    console.log('hop le');
+                }else{
+                    console.log('loi');
+                }
+            }
+
+        </script>
+
+</body>
+</html>

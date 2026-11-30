@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="../css/bootstrap.min.css">
+    <script src="../js/jquery-3.7.1.min.js"></script>
+    <script src="../js/bootstrap.min.js"></script>
+    <style>
+            *{
+                padding: 0;
+                margin: 0;
+                box-sizing: border-box;
+            }
+
+        
+    </style>
+</head>
+<body>
+
+    <div class="container-fluid">
+        <div class="row header">
+            <div class="col-12">
+                <img src="../image/khoahoctaonline.png" class="w-100" alt="">
+            </div>
+        </div>
+        <div class="row menu ">
+            <nav
+                class="navbar navbar-expand-sm navbar-light bg-light"
+            >
+                <div class="container-fluid">
+                
+                    <button
+                        class="navbar-toggler d-lg-none"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#collapsibleNavId"
+                        aria-controls="collapsibleNavId"
+                        aria-expanded="false"
+                        aria-label="Toggle navigation"
+                    >
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="collapse navbar-collapse" id="collapsibleNavId">
+                        <ul class="navbar-nav me-auto mt-2 mt-lg-0">
+                            <li class="nav-item ms-2 me-2">
+                                <a class="nav-link active text-primary " href="#" 
+                                    >free english course
+                                    </a
+                                >
+                            </li>
+                            <li class="nav-item ms-2 me-2">
+                                <a class="nav-link text-primary fw-bold" href="#">Trang chu</a>
+                            </li>
+                             <li class="nav-item ms-2 me-2">
+                                <a class="nav-link text-primary fw-bold" href="#">gioi thieu</a>
+                            </li>
+                              <li class="nav-item ms-2 me-2">
+                                <a class="nav-link text-primary fw-bold" href="#">khoa hoc</a>
+                            </li>
+                              <li class="nav-item ms-2 me-2">
+                                <button
+                                    type="button"
+                                    class="btn btn-danger text-white"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#modalId"
+                                >
+                                    dang ky
+                                </button>
+                            </li>
+                        </ul>
+                        
+                    </div>
+                </div>
+            </nav>
+            
+        </div>
+
+
+
+        <div class="row section">
+            <div class="col-12">
+                <div
+                    class="table-responsive"
+                >
+                    <table
+                        class="table table-bordered border-black "
+                    >
+                        <thead>
+                            <tr>
+                            <th>so tt</th>
+                            <th>ho ten</th>
+                            <th>ngay sinh</th>
+                            <th>dien thoai</th>
+                            <th>email</th>
+                            <th>khoa hoc</th>
+                            <th>hinh thuc hoc</th>
+                            <th>ky nang can luyen</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dsdk">
+                            <tr >
+                               <td>(1)</td>
+                               <td>(2)</td>
+                               <td>(3)</td>
+                               <td>(4)</td>
+                               <td>(5)</td>
+                               <td>(6)</td>
+                               <td>(7)</td>
+                               <td>(8)</td>
+                            </tr>
+                            
+                        </tbody>
+                    </table>
+                </div>
+                
+            </div>
+        </div>
+
+
+
+        <footer>
+            <div class="bg-primary">
+                <div class="row text-white fw-bold">
+                    <p class="text-center" >thong tin sinh vien</p>
+                    <p style="margin-left: 220px;" >ho ten:................</p>
+                    <p style="margin-left: 220px;">ma so sinh vien:................</p>
+                    <p style="margin-left: 220px;" >ma lop :................</p>
+                </div>
+            </div>
+                
+        </footer>
+
+
+<!-- Modal trigger button -->
+
+
+<!-- Modal Body -->
+<!-- if you want to close by clicking outside the modal, delete the last endpoint:data-bs-backdrop and data-bs-keyboard -->
+<div
+    class="modal fade"
+    id="modalId"
+    tabindex="-1"
+    data-bs-backdrop="static"
+    data-bs-keyboard="false"
+    
+    role="dialog"
+    aria-labelledby="modalTitleId"
+    aria-hidden="true"
+>
+    <div
+        class="modal-dialog modal-dialog-scrollable modal-dialog-centered modal-lg"
+        role="document"
+    >
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalTitleId">
+                    thong tin dang ky
+                </h5>
+                <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                    aria-label="Close"
+                ></button>
+            </div>
+            <div class="modal-body">
+                <form id="formdk">
+                    <div class="row gy-3">
+                        <div class="col-4 text-end fw-bold">
+                            <label for="name">ho ten</label></div>
+                        <div class="col-8">
+                            <input type="text" id="name" class="form-control" onblur="checkname()">
+                            <span class="text-danger" id="errname"></span></div>
+
+
+                        <div class="col-4 text-end fw-bold">
+                            <label for="day">ngay sinh</label></div>
+                        <div class="col-8">
+                            <input type="date" id="day" class="form-control" onblur="checkday()">
+                            <span class="text-danger" id="errday"></span></div>
+
+
+                        <div class="col-4 text-end fw-bold">
+                            <label for="phone">so dien thoai</label></div>
+                        <div class="col-8">
+                            <input type="text" id="phone" class="form-control" onblur="checkphone()">
+                            <span class="text-danger" id="errphone"></span></div>
+
+
+                        <div class="col-4 text-end fw-bold">
+                            <label for="email">email</label></div>
+                        <div class="col-8">
+                            <input type="text" id="email" class="form-control" onblur="checkemail()">
+                            <span class="text-danger" id="erremail"></span></div>
+
+
+                        <div class="col-4 text-end fw-bold">
+                            <label for="course">chon khoa hoc</label></div>
+                        <div class="col-8">
+                            <select name="khoahoc" id="course" class="form-control" onchange="checkcourse()">
+                                <option value="anh van co ban">anh van co ban</option>
+                                <option value="anh van giao tiep">anh van giao tiep</option>
+                                <option value="luyen thi ielts">luyen thi ielts</option>
+                            </select>    
+                        </div>
+
+
+                        <div class="col-4 text-end fw-bold">
+                            <label for="time">thoi gian hoc</label></div>
+                        <div class="col-8">
+                            <input type="text" id="time" class="form-control" onblur="checktime()" readonly>
+                            <span class="text-danger" id="errtime"></span></div>
+
+
+                        <div class="col-4 text-end fw-bold">
+                            <label for="hhhoc">chon hinh thuc hoc</label></div>
+                        <div class="col-8">
+                            <input type="radio" id="htttam" name="hhhoc" class="form-check-input" value="hoc tai trung tam">
+                            <label for="htttam">hoc tai trung tam</label> <br>
+                            <input type="radio" id="hocline" name="hhhoc" class="form-check-input" value="hoc online">
+                            <label for="hocline">hoc online</label>
+                            <span class="text-danger" id="errhinhthuc"></span>
+                        </div>
+
+
+                        
+                        <div class="col-4 text-end fw-bold">
+                            <label for="kynang">cac ky nang luyen tap</label></div>
+                        <div class="col-8">
+                            <input type="checkbox" id="knnghe" name="kynang" class="form-check-input" value="ky nang nghe">
+                            <label for="knnghe">ky nang nghe</label> <br>
+
+                            <input type="checkbox" id="kndoc" name="kynang" class="form-check-input" value="ky nang doc">
+                            <label for="kndoc">ky nang doc</label> <br>
+
+                            <input type="checkbox" id="knviet" name="kynang" class="form-check-input"value="ky nang viet">
+                            <label for="knviet">ky nang viet</label>
+                            
+                            <span class="text-danger" id="errkynang"></span>
+                            </div>
+
+                    </div>
+                </form>
+
+            </div>
+
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-success" onclick="thuchiendk()">dang ki</button>
+                <button
+                    type="button"
+                    class="btn btn-danger "
+                    data-bs-dismiss="modal"
+                >
+                    huy
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+
+   
+
+    
+</body>
+</html>
+
+<script>
+    function checkname(){
+        var reget =/^[A-ZÀ-Ỹ][A-ZÀ-Ỹa-zà-ỹ]+(\s+[A-ZÀ-Ỹ][A-ZÀ-Ỹa-zà-ỹ]+)+$/;
+        var name = $("#name").val().trim();
+
+        if (name ===''){
+            $("#errname").text('ten ko rong');
+            $("#name").focus();
+            return false;
+        }else if (!reget.test(name)){
+            $("#errname").text('ten it nhat 2 tu va viet hoa');
+            $("#name").focus();
+            return false;
+        }else{
+            $("#errname").text('')
+        }
+        return true;
+    }
+
+        function checkday(){
+        var day = $("#day").val();
+        var curr = new Date();
+        var inp = new Date(day);
+
+        if (day ===''){
+            $("#errday").text('ngay sinh ko rong');
+            $("#day").focus();
+            return false;
+        }else if (curr < inp){
+            $("#errday").text('truoc ngay hien tai');
+            $("#day").focus();
+            return false;
+        }else{
+            $("#errday").text('')
+        }
+        return true;
+    }
+
+
+
+        function checkphone(){
+        var reget =/^(09|03|08)\d{8}$/;
+        var phone = $("#phone").val().trim();
+
+        if (phone ===''){
+            $("#errphone").text('sdt ko rong');
+            $("#phone").focus();
+            return false;
+        }else if (!reget.test(phone)){
+            $("#errphone").text('mau : 0xxxxxxxxx, bat dau 09,03,08 ');
+            $("#phone").focus();
+            return false;
+        }else{
+            $("#errphone").text('')
+        }
+        return true;
+    }
+
+        function checkemail(){
+        var reget =/^[A-Za-z0-9!@#$%^&*._]+\@[A-Za-z]{4,7}\.com$/;
+        var email = $("#email").val().trim();
+
+        if (email ===''){
+            $("#erremail").text('email ko rong');
+            $("#email").focus();
+            return false;
+        }else if (!reget.test(email)){
+            $("#erremail").text('phai co @ va duoi.com');
+            $("#email").focus();
+            return false;
+        }else{
+            $("#erremail").text('')
+        }
+        return true;
+    }
+
+    function checkcourse(){
+        var course = $("#course").val();
+        var studytime = "";
+
+        switch(course){
+            case "anh van co ban":
+                studytime = "3 thang"
+                break;
+             case "anh van giao tiep":
+                studytime = "6 thang"
+                break;
+             case "luyen thi ielts":
+                studytime = "9 thang"
+                break;   
+        }
+        $("#time").val(studytime);
+        return true;
+    }   
+
+
+    function checkhinhthuchoc(){
+        if(!$('input[name="hhhoc"]:checked').val()){
+            $("#errhinhthuc").text('bat buoc chon hinh thuc');
+            return false;
+        }else{
+            $("#errhinhthuc").text("");
+            return true;
+        }
+    }
+
+
+    function checkkynang(){
+         if(!$('input[name="kynang"]:checked').val()){
+            $("#errkynang").text('bat buoc chon ky nang');
+            return false;
+        }else{
+            $("#errkynang").text("");
+            return true;
+        }
+    }
+
+
+
+
+    function thuchiendk(){
+        if(checkname()&&checkday()&&checkphone()&&checkemail()&&checkcourse()&&checkhinhthuchoc()&&checkkynang()){
+
+            var name = $("#name").val();
+            var day = $("#day").val();
+            var phone = $("#phone").val();
+            var email = $("#email").val();
+            var course = $("#course").val();
+            var time = $("#time").val();
+            var hinhthuchoc = $('input[name="hhhoc"]:checked').val();
+            var skills = [];
+            $('input[type="checkbox"]:checked').each(function(){skills.push($(this).val())});
+
+            var newrow =`
+            
+             <tr>
+                <td>${$('#dsdk tr ').length+1}</td>
+                <td>${name}</td>
+                <td>${day}</td>
+                <td>${phone}</td>
+                <td>${email}</td>
+                <td>${course}</td>
+                <td>${hinhthuchoc}</td>
+                <td>${skills.join(",")}</td>
+            </tr>
+
+            `;
+
+
+            $("#dsdk").append(newrow);
+            $("#modalId").modal('hide');
+            $("#formdk")[0].reset();
+            console.log('hop le');
+        }else{
+            console.log('loi');
+        }
+    }
+</script>
